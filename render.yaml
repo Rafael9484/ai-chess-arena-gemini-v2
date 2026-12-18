@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-chess-arena
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.5-flash-lite
+      - key: MOVE_DELAY_SECONDS
+        value: "1.5"
